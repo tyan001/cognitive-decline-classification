@@ -1,4 +1,4 @@
-# BEAM V2
+# Cognitive Decline Classification
 
 Multiclass classification of early cognitive decline using cognitive, functional, and
 plasma biomarker measures. This is the modeling codebase behind:
