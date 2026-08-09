@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+# Virtual environments
+.venv
+uv.lock
+# Files and Folders
+archive/
+*claude.md
+.ruff_cache/
+.vscode
+*results
+*synthesize_data.ipynb
+/data/
+
+# Draft publications
+BEAM_V2_EDA_Report.docx
+BIOENG_final_draft.docm
