@@ -7,27 +7,7 @@ plasma biomarker measures. This is the modeling codebase behind:
 > Plasma Measures**
 > Yan Liang et al.
 
-Cognitive decline progresses along a continuum that the traditional CN / MCI / dementia
-framework tends to flatten. The study stages 556 participant visits from the 1Florida ADRC
-cohort across five clinically defined phenotypes instead — normal cognition (NC),
-subjective cognitive decline (SCD), early and late mild cognitive impairment (EMCI, LMCI),
-and dementia — using a Random Forest classifier trained on:
-
-- **Global clinical staging:** `CDRSUM` (Clinical Dementia Rating Sum of Boxes)
-- **Memory/cognitive tests:** `MMSE`, `HVLT-DR`, and the LASSI-L semantic-interference
-  measures (`LASSI A CR2`, `LASSI B CR1`, `LASSI B CR2`)
-- **Biological markers:** plasma **pTau217** and `APOE4` carrier status
-
-Cognitive-stage labels (assigned by clinical consensus) are the classification target;
-biological markers are used strictly as explanatory features, not diagnostic
-determinants. Final feature sets were chosen by exhaustive search over combinations of
-these variables, with SHAP used to explain the resulting model.
-
-**Key finding:** `CDRSUM` alone cannot separate SCD from NC (SCD F1 = 0), since both
-groups often share a CDR of 0. Adding HVLT-DR and LASSI A CR2 raised macro F1 from 0.70 to
-0.79 and SCD F1 to 0.60; adding pTau217 pushed macro F1 to 0.81. Cognitive and plasma
-biomarkers meaningfully sharpen staging at the earliest, most clinically ambiguous
-transitions — exactly where global CDR staging is blind. 
+See the paper for the full methodology and results.
 
 This repository reproduces that pipeline (EDA → stats → feature search / classification)
 against a **synthetic, SDV-generated surrogate** of the real cohort
