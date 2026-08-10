@@ -46,7 +46,11 @@ health data and are kept out of version control (see [Data](#data) below).
 │   ├── experiment.ipynb         # Configurable classification experiment (NC → Dementia)
 │   ├── report.py                # Generates an automated profiling report from the data
 │   └── report.html              # Output of report.py (data_profiling report)
-├── src/beam/                    # `beam` package
+├── src/beam/                     # `beam` package
+│   ├── model.py                  # Trains the RF classifier, exposes predict()
+│   ├── app.py                    # Flask web app (form -> prediction)
+│   ├── templates/index.html      # Input form + results page
+│   └── static/style.css
 ├── pyproject.toml               # Project metadata and dependencies (uv-managed)
 └── .python-version              # Python 3.11
 ```
@@ -99,3 +103,24 @@ uv run jupyter lab
   status, with classification report and confusion matrices.
 - **`report.py`** — generates `report.html`, an automated exploratory profiling report
   over the synthetic cohort.
+
+### Web app
+
+A small Flask app wraps the best-performing configuration from the paper
+(RandomForestClassifier on `CDRSUM`, `HVLT_DR`, `LASSI_A_CR2`, `PTAU217`) behind a form:
+enter the four values and get back the predicted cognitive stage with per-class
+probabilities.
+
+```bash
+uv run python src/beam/app.py
+```
+
+Then open http://127.0.0.1:5000. The model is trained on the synthetic cohort at
+startup — there's no separate training step. This is a demo over synthetic data, not a
+diagnostic tool.
+
+The single-prediction form also shows a SHAP waterfall plot explaining what drove each
+prediction. A second page, **Batch CSV Upload** (`/batch`), accepts a CSV and scores every
+row: it reads the feature columns, an ID column (`PTID` or `ID`, falling back to row
+number), and `FL_UDSD` as the known stage to compare predictions against, reporting
+per-row match/mismatch and overall accuracy. Blank values are treated as NA.

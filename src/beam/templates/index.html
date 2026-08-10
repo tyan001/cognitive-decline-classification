@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cognitive Decline Staging</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Cognitive Decline Staging</h1>
+      <nav class="tabs">
+        <a href="{{ url_for('index') }}" class="active">Single Prediction</a>
+        <a href="{{ url_for('batch') }}">Batch CSV Upload</a>
+      </nav>
+      <p class="subtitle">
+        Random Forest classifier trained on cognitive, functional, and plasma biomarker
+        measures. Predicts stage along the NC &rarr; SCD &rarr; EMCI &rarr; LMCI &rarr; Dementia
+        continuum. Trained on synthetic surrogate data &mdash; not for clinical use.
+      </p>
+    </header>
+
+    <form method="post" class="card">
+      {% for feature in features %}
+        {% set info = feature_info[feature] %}
+        <div class="field">
+          <label for="{{ feature }}">{{ info.label }}</label>
+          <input
+            type="number"
+            id="{{ feature }}"
+            name="{{ feature }}"
+            step="{{ info.step }}"
+            min="{{ info.min }}"
+            max="{{ info.max }}"
+            value="{{ values[feature] }}"
+            required
+          >
+          <p class="help">{{ info.help }}</p>
+          {% if errors.get(feature) %}
+            <p class="error">{{ errors[feature] }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit">Predict Stage</button>
+    </form>
+
+    {% if result %}
+      <section class="card result">
+        <h2>Predicted Stage: <span class="badge">{{ result.prediction }}</span></h2>
+        <table>
+          <thead>
+            <tr><th>Stage</th><th>Probability</th></tr>
+          </thead>
+          <tbody>
+            {% for row in result.probabilities %}
+              <tr class="{{ 'top' if row.label == result.prediction else '' }}">
+                <td>{{ row.label }}</td>
+                <td>
+                  <div class="bar-wrap">
+                    <div class="bar" style="width: {{ (row.probability * 100) | round(1) }}%"></div>
+                    <span>{{ (row.probability * 100) | round(1) }}%</span>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Why this prediction?</h2>
+        <p class="help">
+          SHAP waterfall plot: how each input pushed the {{ result.prediction }} probability
+          away from the average (baseline) prediction across the training cohort. Blue bars
+          push the probability down, red bars push it up.
+        </p>
+        <img class="shap-plot" src="{{ result.shap_waterfall }}" alt="SHAP waterfall plot for {{ result.prediction }} prediction">
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
