@@ -119,8 +119,16 @@ Then open http://127.0.0.1:5000. The model is trained on the synthetic cohort at
 startup — there's no separate training step. This is a demo over synthetic data, not a
 diagnostic tool.
 
+<img src="images/SinglePrediction.png" alt="Single prediction form" width="600">
+
 The single-prediction form also shows a SHAP waterfall plot explaining what drove each
-prediction. A second page, **Batch CSV Upload** (`/batch`), accepts a CSV and scores every
+prediction.
+
+<img src="images/SinglePredictionResult.png" alt="Single prediction result with SHAP waterfall plot" width="600">
+
+A second page, **Batch CSV Upload** (`/batch`), accepts a CSV and scores every
 row: it reads the feature columns, an ID column (`PTID` or `ID`, falling back to row
 number), and `FL_UDSD` as the known stage to compare predictions against, reporting
 per-row match/mismatch and overall accuracy. Blank values are treated as NA.
+
+<img src="images/BatchPrediction.png" alt="Batch CSV upload results" width="800">
