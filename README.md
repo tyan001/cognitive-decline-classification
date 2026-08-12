@@ -54,10 +54,6 @@ Key features include `PTAU217` (plasma p-tau217), `CDRSUM`/`CDRGLOB` (Clinical D
 Rating), `MMSE`, `HVLT_DR`, `LASSI_A_CR2`/`LASSI_B_CR1`/`LASSI_B_CR2`, `APOE4S`, `NACCAGE`,
 `EDUC`, and `SEX`.
 
-The real participant-level data (`data/`), the notebook that synthesizes it
-(`synthesize_data.ipynb`), the source manuscript, and archived/draft work are excluded via
-`.gitignore` and are not part of this repository.
-
 ## Setup
 
 Requires Python 3.11 and [uv](https://docs.astral.sh/uv/).
