@@ -10,9 +10,9 @@ plasma biomarker measures. This is the modeling codebase behind:
 See the paper for the full methodology and results.
 
 This repository reproduces that pipeline (EDA → stats → feature search / classification)
-against a **synthetic, SDV-generated surrogate** of the real cohort
+against a **synthetic generated data** of the real cohort
 (`generated_data/synthetic_data.csv`); the real participant-level extracts are protected
-health data and are kept out of version control (see [Data](#data) below).
+health data and are kept out.
 
 ## Project structure
 
@@ -47,8 +47,7 @@ health data and are kept out of version control (see [Data](#data) below).
 | 5    | LMCI       |
 | 6    | Dementia   |
 
-(Code `2`, "Impaired, not SCD/MCI," doesn't sit on the severity continuum and is excluded
-from ordinal analyses.)
+(Code `2`, "Impaired, not SCD/MCI," was part of the original dataset but had very minor representation so were removed for data generation.)
 
 Key features include `PTAU217` (plasma p-tau217), `CDRSUM`/`CDRGLOB` (Clinical Dementia
 Rating), `MMSE`, `HVLT_DR`, `LASSI_A_CR2`/`LASSI_B_CR1`/`LASSI_B_CR2`, `APOE4S`, `NACCAGE`,
@@ -71,7 +70,7 @@ Launch Jupyter and run the notebooks in `scripts/`:
 uv run jupyter lab
 ```
 
-- **`dataEDA_synthetic.ipynb`** — univariate and bivariate analysis of each feature
+- **`dataEDA_synthetic.ipynb`** — Analysis of each feature
   against cognitive status, with effect sizes and trend direction.
 - **`stats.ipynb`** — descriptive statistics grouped by cognitive-status label.
 - **`experiment.ipynb`** — trains a configurable classifier (Random Forest, Logistic
