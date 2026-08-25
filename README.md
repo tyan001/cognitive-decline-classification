@@ -31,6 +31,11 @@ health data and are kept out.
 │   ├── app.py                    # Flask web app (form -> prediction)
 │   ├── templates/index.html      # Input form + results page
 │   └── static/style.css
+├── src/beam_fastapi/             # Same web app rebuilt on FastAPI, standalone
+│   ├── model.py                  # Its own copy of the ML layer (imports nothing from beam)
+│   ├── main.py                   # App factory, routers, /docs
+│   ├── schemas.py                # Pydantic models (validation + OpenAPI schema)
+│   └── routers/                  # HTML pages and JSON API
 ├── pyproject.toml               # Project metadata and dependencies (uv-managed)
 └── .python-version              # Python 3.11
 ```
@@ -107,3 +112,18 @@ number), and `FL_UDSD` as the known stage to compare predictions against, report
 per-row match/mismatch and overall accuracy. Blank values are treated as NA.
 
 <img src="images/BatchPrediction.png" alt="Batch CSV upload results" width="800">
+
+### FastAPI version
+
+`src/beam_fastapi/` is the same app rebuilt on FastAPI — same model, same two pages,
+plus a typed JSON API with auto-generated interactive docs at `/docs`. It is fully
+self-contained (its own `model.py`, no imports from `beam`), so it can be read as a
+standalone example.
+
+```bash
+uv sync --group fastapi
+uv run beam-fastapi   # http://127.0.0.1:8000
+```
+
+See [`src/beam_fastapi/README.md`](src/beam_fastapi/README.md) for a side-by-side
+comparison of the two implementations. The Flask app is unchanged; both can run at once.

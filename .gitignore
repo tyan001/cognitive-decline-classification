@@ -14,8 +14,8 @@ archive/
 .ruff_cache/
 .vscode
 *results
-*synthesize_data.ipynb
 /data/
+*/beam_fastapi/
 
 # Draft publications
 BEAM_V2_EDA_Report.docx
